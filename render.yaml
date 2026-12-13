@@ -1,0 +1,20 @@
+# Render Blueprint — deploy "Near-Me-Finder" as one Docker web service.
+# Place this file (and the Dockerfile) at the ROOT of the repo,
+# then create a Blueprint at dashboard.render.com → New → Blueprint.
+#
+# The two secret env vars are entered once in the Render dashboard
+# (sync: false = do not store the value in the repo).
+
+services:
+  - type: web
+    name: house-near-me
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
