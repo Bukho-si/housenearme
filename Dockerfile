@@ -4,8 +4,8 @@
 
 FROM node:24-slim
 
-# Enable pnpm via corepack (no global install needed)
-RUN corepack enable && corepack prepare pnpm@10 --activate
+# Install pnpm (more reliable than corepack across Node images)
+RUN npm install -g pnpm@10
 
 WORKDIR /app
 
