@@ -6,6 +6,7 @@ import { AuthProvider } from "@/context/auth";
 import { LocationProvider } from "@/context/location";
 import { LocationPrompt } from "@/components/location-prompt";
 import NotFound from "@/pages/not-found";
+import ResetPassword from "@/pages/reset-password";
 import Home from "@/pages/home";
 import Browse from "@/pages/browse";
 import Shops from "@/pages/shops";
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/reset-password" component={ResetPassword} />
       <Route component={NotFound} />
     </Switch>
   );

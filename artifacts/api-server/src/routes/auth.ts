@@ -1,7 +1,8 @@
 import { Router } from "express";
+import crypto from "crypto";
 import bcrypt from "bcryptjs";
-import { db, usersTable, userRoleEnum } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { db, usersTable, userRoleEnum, passwordResetTokensTable } from "@workspace/db";
+import { eq, and, isNull, gt } from "drizzle-orm";
 
 const router = Router();
 
@@ -118,6 +119,87 @@ router.get("/auth/me", async (req, res) => {
     isVerified: user.isVerified,
     createdAt: user.createdAt,
   });
+});
+
+async function sendResetEmail(email: string, resetLink: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (apiKey && from) {
+    try {
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from,
+          to: email,
+          subject: "Reset your NearMe password",
+          html: `<p>Click here to reset your NearMe password: <a href="${resetLink}">${resetLink}</a></p><p>This link expires in 30 minutes. If you didn't request this, ignore this email.</p>`,
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to send reset email:", err);
+    }
+  } else {
+    console.log(`[forgot-password] reset link for ${email}: ${resetLink}`);
+  }
+}
+
+// POST /auth/forgot-password
+router.post("/auth/forgot-password", async (req, res) => {
+  const { email } = req.body as { email?: string };
+  if (!email) {
+    return res.status(400).json({ error: "Email is required" });
+  }
+
+  const normalized = email.toLowerCase().trim();
+  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, normalized));
+
+  if (user) {
+    const token = crypto.randomBytes(32).toString("hex");
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+    const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
+
+    await db.insert(passwordResetTokensTable).values({ userId: user.id, tokenHash, expiresAt });
+
+    const baseUrl = process.env.APP_URL ?? "https://house-near-me.onrender.com";
+    const resetLink = `${baseUrl}/reset-password?token=${token}`;
+    await sendResetEmail(user.email, resetLink);
+  }
+
+  return res.json({ ok: true, message: "If an account exists for that email, a reset link has been sent." });
+});
+
+// POST /auth/reset-password
+router.post("/auth/reset-password", async (req, res) => {
+  const { token, password } = req.body as { token?: string; password?: string };
+  if (!token || !password) {
+    return res.status(400).json({ error: "Token and password are required" });
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ error: "Password must be at least 6 characters" });
+  }
+
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+  const [record] = await db
+    .select()
+    .from(passwordResetTokensTable)
+    .where(
+      and(
+        eq(passwordResetTokensTable.tokenHash, tokenHash),
+        isNull(passwordResetTokensTable.usedAt),
+        gt(passwordResetTokensTable.expiresAt, new Date())
+      )
+    );
+
+  if (!record) {
+    return res.status(400).json({ error: "This reset link is invalid or has expired." });
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+  await db.update(usersTable).set({ passwordHash }).where(eq(usersTable.id, record.userId));
+  await db.update(passwordResetTokensTable).set({ usedAt: new Date() }).where(eq(passwordResetTokensTable.id, record.id));
+
+  return res.json({ ok: true });
 });
 
 export default router;

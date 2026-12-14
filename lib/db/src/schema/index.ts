@@ -13,3 +13,4 @@ export * from "./reviews";
 export * from "./platform_settings";
 export * from "./vertical_configs";
 export * from "./locations";
+export * from "./password_reset_tokens";
