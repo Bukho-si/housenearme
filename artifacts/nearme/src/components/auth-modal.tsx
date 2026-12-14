@@ -85,7 +85,7 @@ export function AuthModal({ open, onClose, defaultTab = "login", onSuccess }: Au
           <DialogDescription>
             {tab === "login"
               ? "Welcome back. Sign in to continue."
-              : "Join thousands of South Africans on NearMe."}
+              : "Join thousands of Zimbabweans on NearMe."}
           </DialogDescription>
         </DialogHeader>
 

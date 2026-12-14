@@ -45,7 +45,7 @@ function formatEventDate(dateStr?: string | null): string {
 
 function formatWhatsApp(number: string) {
   const clean = number.replace(/\D/g, "");
-  const withCode = clean.startsWith("27") ? clean : clean.startsWith("0") ? `27${clean.slice(1)}` : `27${clean}`;
+  const withCode = clean.startsWith("263") ? clean : clean.startsWith("0") ? `263${clean.slice(1)}` : `263${clean}`;
   return `https://wa.me/${withCode}`;
 }
 
@@ -172,7 +172,7 @@ export function EventCard({ listing }: { listing: EventListing }) {
       <div className="px-3 pb-3 pt-2 flex items-center justify-between gap-2 border-t">
         <ShareButton listingId={listing.id} title={listing.title} />
         <a
-          href={formatWhatsApp(listing.whatsappNumber ?? "27000000000")}
+          href={formatWhatsApp(listing.whatsappNumber ?? "26300000000")}
           target="_blank"
           rel="noopener noreferrer"
           onClick={e => e.stopPropagation()}

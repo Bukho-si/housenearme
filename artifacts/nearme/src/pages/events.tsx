@@ -210,7 +210,7 @@ export default function Events() {
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-2xl mx-auto text-center mb-8">
             <div className="inline-flex items-center gap-1.5 bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-semibold mb-4 uppercase tracking-wide">
-              <Calendar className="w-3.5 h-3.5" /> Events in South Africa
+              <Calendar className="w-3.5 h-3.5" /> Events in Zimbabwe
             </div>
             <h1 className="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">
               Find events near you

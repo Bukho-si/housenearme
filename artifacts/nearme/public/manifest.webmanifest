@@ -1,7 +1,7 @@
 {
-  "name": "HOUSE NEAR ME",
-  "short_name": "HouseNearMe",
-  "description": "Rent or buy houses, shops, offices, warehouses and stands near you across Zimbabwe.",
+  "name": "NearMe",
+  "short_name": "NearMe",
+  "description": "Find trusted services, shops, deals, restaurants, property, jobs, events and social plans near you across Zimbabwe.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

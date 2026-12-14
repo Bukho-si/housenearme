@@ -222,7 +222,7 @@ export default function Property() {
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-extrabold leading-tight">Property</h1>
-              <p className="text-sm text-muted-foreground">Rooms, apartments, houses, and commercial spaces across South Africa</p>
+              <p className="text-sm text-muted-foreground">Rooms, apartments, houses, and commercial spaces across Zimbabwe</p>
             </div>
           </div>
 

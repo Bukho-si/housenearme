@@ -12,7 +12,7 @@ function formatDistance(km: number): string {
 
 function formatWhatsApp(number: string) {
   const clean = number.replace(/\D/g, "");
-  const withCode = clean.startsWith("27") ? clean : clean.startsWith("0") ? `27${clean.slice(1)}` : `27${clean}`;
+  const withCode = clean.startsWith("263") ? clean : clean.startsWith("0") ? `263${clean.slice(1)}` : `263${clean}`;
   return `https://wa.me/${withCode}`;
 }
 

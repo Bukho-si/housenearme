@@ -416,7 +416,7 @@ export default function Dashboard() {
                 </div>
                 <h3 className="text-xl font-bold mb-2">No listings yet</h3>
                 <p className="text-muted-foreground mb-2 max-w-sm mx-auto">
-                  Create your first listing and start getting enquiries from customers across South Africa.
+                  Create your first listing and start getting enquiries from customers across Zimbabwe.
                 </p>
                 <p className="text-sm text-muted-foreground mb-6">It takes less than 5 minutes to go live.</p>
                 <Link href="/list">

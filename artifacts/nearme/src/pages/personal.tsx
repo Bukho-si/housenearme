@@ -187,7 +187,7 @@ export default function Personal() {
               Find people and plans near you
             </h1>
             <p className="text-muted-foreground text-base">
-              Connect with plus-ones, activity partners, friends, and dates across South Africa. Not looking for a public event — just the right person to go with.
+              Connect with plus-ones, activity partners, friends, and dates across Zimbabwe. Not looking for a public event — just the right person to go with.
             </p>
           </div>
 

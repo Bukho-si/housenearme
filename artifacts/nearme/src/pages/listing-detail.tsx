@@ -117,8 +117,8 @@ export default function ListingDetail() {
   const formatWhatsAppLink = (number: string) => {
     // Remove any non-numeric characters
     const clean = number.replace(/\D/g, "");
-    // Ensure it starts with South African country code if it doesn't already
-    const withCode = clean.startsWith("27") ? clean : clean.startsWith("0") ? `27${clean.substring(1)}` : `27${clean}`;
+    // Ensure it starts with Zimbabwean country code if it doesn't already
+    const withCode = clean.startsWith("263") ? clean : clean.startsWith("0") ? `263${clean.substring(1)}` : `263${clean}`;
     return `https://wa.me/${withCode}`;
   };
 

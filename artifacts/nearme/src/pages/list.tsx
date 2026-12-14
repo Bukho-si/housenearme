@@ -15,8 +15,9 @@ import { AuthModal } from "@/components/auth-modal";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const PROVINCES = [
-  "Gauteng", "Western Cape", "KwaZulu-Natal", "Eastern Cape",
-  "Limpopo", "Mpumalanga", "Free State", "North West", "Northern Cape"
+  "Bulawayo", "Harare", "Manicaland", "Mashonaland Central",
+  "Mashonaland East", "Mashonaland West", "Matabeleland North",
+  "Matabeleland South", "Midlands", "Masvingo"
 ];
 
 const VERTICALS = [
@@ -97,7 +98,7 @@ function ListingSuccessScreen({ listingId, title, isLive }: { listingId: number;
         </h1>
         <p className="text-muted-foreground mb-8 text-base max-w-sm mx-auto">
           {isLive
-            ? "Congratulations! Your listing is now visible to customers across South Africa. Share it to start getting enquiries."
+            ? "Congratulations! Your listing is now visible to customers across Zimbabwe. Share it to start getting enquiries."
             : "Great work! Our team reviews new listings within 24 hours. In the meantime, share the link with people you know."}
         </p>
 
@@ -319,7 +320,7 @@ export default function CreateListing() {
     }
     if (!formData.whatsappNumber.trim()) e.whatsappNumber = "WhatsApp number is required.";
     else if (!/^[\d\s+\-()]{9,15}$/.test(formData.whatsappNumber.trim())) {
-      e.whatsappNumber = "Enter a valid South African phone number.";
+      e.whatsappNumber = "Enter a valid Zimbabwean phone number.";
     }
     return e;
   };
@@ -557,7 +558,7 @@ export default function CreateListing() {
           <h1 className="text-3xl font-extrabold mb-1">
             {isService ? "List your service" : isDeals ? "List your shop or item" : "Create a listing"}
           </h1>
-          <p className="text-muted-foreground">Fill out the details below to reach thousands of South Africans.</p>
+          <p className="text-muted-foreground">Fill out the details below to reach thousands of Zimbabweans.</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate>
@@ -1103,7 +1104,7 @@ export default function CreateListing() {
                   <div className="space-y-1.5">
                     <label className="text-sm font-medium">Cuisine type</label>
                     <Input
-                      placeholder="e.g. South African, Indian, Italian"
+                      placeholder="e.g. Zimbabwean, Indian, Italian"
                       value={restaurantData.cuisine}
                       onChange={e => setRestaurantData(p => ({ ...p, cuisine: e.target.value }))}
                     />

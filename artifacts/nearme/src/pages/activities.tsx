@@ -170,7 +170,7 @@ export default function Activities() {
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-2xl mx-auto text-center mb-8">
             <div className="inline-flex items-center gap-1.5 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold mb-4 uppercase tracking-wide">
-              <Dumbbell className="w-3.5 h-3.5" /> Sports &amp; Activities in South Africa
+              <Dumbbell className="w-3.5 h-3.5" /> Sports &amp; Activities in Zimbabwe
             </div>
             <h1 className="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">
               Find activities near you

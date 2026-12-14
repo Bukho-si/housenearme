@@ -161,11 +161,11 @@ export default function Jobs() {
       <div className="bg-gradient-to-b from-amber-50/80 to-background border-b">
         <div className="container mx-auto px-4 py-10 md:py-14">
           <div className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold mb-4 uppercase tracking-wide">
-            <Briefcase className="w-3.5 h-3.5" /> Jobs in South Africa
+            <Briefcase className="w-3.5 h-3.5" /> Jobs in Zimbabwe
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-3">Find jobs near you</h1>
           <p className="text-muted-foreground max-w-xl mb-5">
-            Browse local job opportunities across South Africa — from full-time positions to freelance and part-time work.
+            Browse local job opportunities across Zimbabwe — from full-time positions to freelance and part-time work.
           </p>
           <div className="inline-flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-6 max-w-xl">
             <Shield className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />

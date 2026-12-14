@@ -40,7 +40,7 @@ const HOW_IT_WORKS = [
     step: "02",
     icon: Users,
     title: "Compare trusted providers",
-    desc: "Browse verified listings with real ratings and reviews from South African customers. See prices upfront, no surprises.",
+    desc: "Browse verified listings with real ratings and reviews from Zimbabwean customers. See prices upfront, no surprises.",
   },
   {
     step: "03",
@@ -115,7 +115,7 @@ const SPORTS_QUICK_CHIPS = [
 
 const TRUST_SIGNALS = [
   { icon: ShieldCheck, title: "Verified Providers", desc: "Every provider is reviewed before going live on NearMe." },
-  { icon: Star, title: "Genuine Reviews", desc: "Real feedback from real South African customers." },
+  { icon: Star, title: "Genuine Reviews", desc: "Real feedback from real Zimbabwean customers." },
   { icon: Zap, title: "WhatsApp First", desc: "Connect instantly via WhatsApp — no apps, no friction." },
 ];
 
@@ -178,13 +178,13 @@ export default function Home() {
       <div className="bg-gradient-to-b from-primary/8 to-background border-b">
         <div className="container mx-auto px-4 py-14 md:py-20 text-center">
           <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-semibold mb-5 uppercase tracking-wide">
-            <ShieldCheck className="w-3.5 h-3.5" /> South Africa's local marketplace
+            <ShieldCheck className="w-3.5 h-3.5" /> Zimbabwe's local marketplace
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight text-foreground leading-tight">
             Find trusted services<br className="hidden sm:block" /> <span className="text-primary">near you.</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Search local services, shops, deals, restaurants, property, jobs, events, and social plans across South Africa.
+            Search local services, shops, deals, restaurants, property, jobs, events, and social plans across Zimbabwe.
           </p>
 
           <form onSubmit={handleSearch} className="max-w-3xl mx-auto bg-card p-2 rounded-xl shadow-lg border flex flex-col sm:flex-row gap-2">
@@ -661,7 +661,7 @@ export default function Home() {
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {activeVertical === "SHOPS_DEALS"
-                    ? "Promoted shops, repairs, accessories, and second-hand items across South Africa"
+                    ? "Promoted shops, repairs, accessories, and second-hand items across Zimbabwe"
                     : activeVertical === "RESTAURANTS"
                     ? "Discover kota spots, shisanyama, coffee shops, takeaways, and restaurants nearby."
                     : activeVertical === "PROPERTY"
@@ -669,12 +669,12 @@ export default function Home() {
                     : activeVertical === "PERSONAL"
                     ? "Find the right plus-one, activity partner, friend, or date — not the event itself."
                     : activeVertical === "JOBS"
-                    ? "Browse full-time, part-time, freelance, and remote job opportunities across South Africa."
+                    ? "Browse full-time, part-time, freelance, and remote job opportunities across Zimbabwe."
                     : activeVertical === "EVENTS"
                     ? "Concerts, comedy, markets, festivals, community events, and things to do near you."
                     : activeVertical === "SPORTS_ACTIVITIES"
                     ? "Discover soccer games, running clubs, gym groups, hiking, fitness classes, hobbies, and activities nearby."
-                    : "Top-rated and promoted providers across South Africa"}
+                    : "Top-rated and promoted providers across Zimbabwe"}
                 </p>
               </div>
               <Link
@@ -795,7 +795,7 @@ export default function Home() {
         <section className="mb-16 bg-muted/30 rounded-2xl border p-8 md:p-12">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold mb-2">How NearMe works</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">Finding and hiring trusted local providers in South Africa has never been easier.</p>
+            <p className="text-muted-foreground max-w-xl mx-auto">Finding and hiring trusted local providers in Zimbabwe has never been easier.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {HOW_IT_WORKS.map(({ step, icon: Icon, title, desc }) => (
@@ -877,7 +877,7 @@ export default function Home() {
         <section className="bg-primary rounded-2xl p-8 md:p-12 text-center mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-3 text-primary-foreground">Are you a local business or provider?</h2>
           <p className="text-primary-foreground/80 max-w-xl mx-auto mb-8">
-            Join thousands of South African businesses growing their customer base on NearMe. It takes less than 5 minutes to list.
+            Join thousands of Zimbabwean businesses growing their customer base on NearMe. It takes less than 5 minutes to list.
           </p>
           <Link href="/list">
             <Button size="lg" variant="secondary" className="px-8 font-bold text-base" data-testid="cta-list-service">
