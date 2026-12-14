@@ -10,6 +10,11 @@ import { logger } from "./lib/logger";
 
 const PgStore = connectPgSimple(session);
 
+const sessionSecret = process.env["SESSION_SECRET"];
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET environment variable is required.");
+}
+
 const app: Express = express();
 
 app.use(
@@ -32,8 +37,14 @@ app.use(
   }),
 );
 
+// Restrict cross-origin access. Same-origin (frontend served by this API)
+// needs no CORS; set CORS_ORIGIN=comma,separated,origins to allow others.
+const allowedOrigins = (process.env["CORS_ORIGIN"] ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 app.use(cors({
-  origin: true,
+  origin: allowedOrigins.length ? allowedOrigins : false,
   credentials: true,
 }));
 app.use(express.json());
@@ -45,7 +56,7 @@ app.use(
       conString: process.env["DATABASE_URL"],
       tableName: "sessions",
     }),
-    secret: process.env["SESSION_SECRET"] ?? "nearme-dev-secret",
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     name: "sid",
